@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data: blob:; font-src data:; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>DRIFTER · Music Scope</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main id="report"></main>
+<noscript>这份离线报告需要浏览器启用 JavaScript。</noscript>
+<aside id="screen" hidden>
+  <video id="player" playsinline preload="metadata" src="__MEDIA__"></video>
+  <div class="line"><button id="mute">静音看动作</button><button id="replay">重播原句</button><button id="full">全屏</button><button id="hide">收起</button></div>
+</aside>
+<footer id="deck"><div>
+  <button id="toggle" class="primary" aria-label="播放或暂停">▶</button>
+  <span id="now" aria-live="polite">原声</span>
+  <input id="seek" type="range" min="0" step=".005" value="0" aria-label="原片进度">
+  <span id="clock"></span>
+  <button id="pin">记下</button>
+  <button id="show" hidden>画面</button>
+  <a href="#cover" aria-label="回到首页">↑</a>
+</div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

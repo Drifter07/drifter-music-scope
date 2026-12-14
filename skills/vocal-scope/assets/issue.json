@@ -1,0 +1,37 @@
+{
+  "episode": "000",
+  "duration": 7,
+  "mode": "compare",
+  "cues": [1.8, 5.0],
+  "trace": "analysis/frames.csv",
+  "slices": [[1.8, 2.8], [5, 6.6]],
+  "notes": [[1.8, 2.8, 64], [5, 6.6, 64]],
+  "zh": {
+    "artist": "合成音示例",
+    "song": "三个音，两种收尾",
+    "focus": "同一个 E4，哪次动了？",
+    "category": "PITCH",
+    "title": "弹的是同一个键，耳朵却想再确认一下",
+    "paragraphs": [
+      "给耳朵七秒钟。先别看线，听听这两遍合成音的第三个音。",
+      "一遍从 {{1}} 秒开始，一遍从 {{2}} 秒开始。除了长短，你还听到了什么？"
+    ],
+    "tags": ["练耳", "音高", "合成音", "DrifterVocalScope"],
+    "comment": "如果你也跟着哼了，哪一遍更容易停稳？",
+    "alt": "两条合成 E4 的音高轨迹。第一条平直，第二条最后一秒上下摆动。"
+  },
+  "en": {
+    "artist": "Synthetic demo",
+    "song": "Two Endings",
+    "focus": "Same E4. Which one moves?",
+    "category": "PITCH",
+    "title": "Same key. Are you sure?",
+    "paragraphs": [
+      "Give your ears seven seconds. Listen to note three in each synth phrase before you look at the graph.",
+      "One starts at {{1}} s, the other at {{2}} s. What changes besides the length?"
+    ],
+    "tags": ["EarTraining", "Pitch", "Synthesis", "DrifterVocalScope"],
+    "comment": "If you hummed along, which ending felt easier to hold?",
+    "alt": "Two synthesized E4 traces. The first stays level. The second oscillates during its final second."
+  }
+}

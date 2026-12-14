@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vocal Scope 1.2.1 · 声乐分析与教学"
+  short_description: "整曲听辨与教学、不中断演唱的双语解析视频、DRIFTER 极简音乐图形封面与小红书配文"
+  default_prompt: "用 $vocal-scope 分析这首歌最值得学的演唱处理，在原句出现时点出差别，制作连续的中英文解析视频和 DRIFTER 无人物系列封面，配一篇让人想重听的小红书笔记和标签。"

@@ -1,0 +1,78 @@
+{
+  "source_id": "替换为本次 scan 生成的 source_id",
+  "title": "练习片段",
+  "artist": "我的录音",
+  "scope": "两次试唱 · 示例",
+  "kind": "solo",
+  "role": "self",
+  "headline": "同一个句尾，第二次让元音多留了一会儿。",
+  "summary": "第一次收得早，下一句前有一小段空白。第二次把两个字接得更紧。",
+  "sections": [
+    {
+      "start": 0,
+      "end": 4,
+      "name": "第一遍",
+      "listen": "数一数尾音和下一句之间的拍子。"
+    },
+    {
+      "start": 4,
+      "end": 8,
+      "name": "第二遍",
+      "listen": "听后一个字怎样接进来。"
+    }
+  ],
+  "comparisons": [
+    {
+      "tab": "两遍收字",
+      "question": "哪一次更连贯？",
+      "prompt": "先听收字，再听下一句的开头。",
+      "detail": "第二遍稍迟收，下一字几乎紧跟着出来。",
+      "mode": "listen",
+      "items": [
+        {
+          "label": "第一遍",
+          "start": 0.2,
+          "end": 3.8,
+          "focus": [
+            1,
+            2.2
+          ],
+          "insight": "空白让下一个字更突出。"
+        },
+        {
+          "label": "第二遍",
+          "start": 4.2,
+          "end": 7.8,
+          "focus": [
+            5,
+            6.2
+          ],
+          "insight": "尾音一直送到下个字跟前。"
+        }
+      ]
+    }
+  ],
+  "lenses": [
+    {
+      "axis": "时间与咬字",
+      "start": 4.2,
+      "end": 7.8,
+      "listen": "元音多留了一会儿。",
+      "reason": "辅音仍然清晰，两个字像连成了一口气。"
+    }
+  ],
+  "stage": null,
+  "expression": null,
+  "keep": "第二遍把元音多留了一会儿，下一字仍听得清。",
+  "anchor": [
+    4.2,
+    7.8
+  ],
+  "try_once": "照常唱一遍，第二次让前一个字稍早收。",
+  "practice": [
+    4.2,
+    7.8
+  ],
+  "check": "你喜欢哪一次的留白？",
+  "limits": "虚构格式示例。样例里的时间和观察均须替换。"
+}
