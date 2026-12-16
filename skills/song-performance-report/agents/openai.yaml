@@ -1,4 +1,4 @@
 interface:
-  display_name: "DRIFTER · 声音与演绎深度分析 2.0"
-  short_description: "从视频或录音回听整首演唱，发现声音特点、技巧选择与下一次尝试"
-  default_prompt: "用 $song-performance-report 分析整次演唱，把值得保留的处理和对照证据做成可回听的多维度深度报告。"
+  display_name: "DRIFTER · 演唱数据与声音分析"
+  short_description: "从原片复核声音细节，制作含分段测量、对照图、回听与方法说明的独立演唱报告"
+  default_prompt: "用 $song-performance-report 为本次演唱制作可回听的演唱数据报告。先听再核验，明确区间、分母、原始证据和另一种解释。"

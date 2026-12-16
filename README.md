@@ -9,6 +9,10 @@
 | [Vocal Scope](skills/vocal-scope/SKILL.md) | Bilingual annotated films, pitch and spectral tracks, MIDI, optional series artwork and captions | [v1.2.1 ZIP](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.2.1/vocal-scope-v1.2.1.zip) |
 | [Song Performance Report](skills/song-performance-report/SKILL.md) | Offline HTML, linked A/B listening, optional five-axis measurements, personal listening notes and a printable view | [v2.0.0 ZIP](https://github.com/Drifter07/drifter-music-scope/releases/download/song-performance-report-v2.0.0/song-performance-report-v2.0.0.zip) |
 
+## Experimental performance study
+
+Use the code on this branch to try `--layout study`. Compare two moments in one performance, inspect coverage and section readings, replay in reverse order and export the data. The [workflow and synthetic exercise](skills/song-performance-report/references/study.md) explain how to reuse reviewed film evidence. The release archives above predate this layout.
+
 ## One clock for the performance
 
 The same E4 appears twice. Can you hear when the second ending starts moving? Compare the trace with the recording as the playhead passes the note. The English and Chinese editions share timing and have separate commentary.

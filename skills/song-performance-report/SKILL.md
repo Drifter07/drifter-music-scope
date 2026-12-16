@@ -3,13 +3,15 @@ name: song-performance-report
 description: "Build a deep interactive singing analysis with a sonic portrait, timed technique comparisons, expression map, optional measured radar, playback and print layout from an entire song, personal singing recording, portrait performance video or excerpt, including 3+ minutes. 用于歌曲深度分析报告、声音画像、整首歌演唱分析、个人声音特质、演唱数据报告、表现力与技巧复盘、可回听的声乐教学分析。For a continuous annotated film use vocal-scope."
 ---
 
-# 声音与演绎深度分析 · DRIFTER 2.0.0
+# 声音与演绎深度分析 · DRIFTER
 
 给歌者一个能自己验证的发现。默认以原文件为私人素材。公开作品也先本地交付。只要报告时，不制作分析视频、账号内容或题外的长期画像。需要同时做成片时，共用原片坐标、人工核准的主旋律与事件记录，两份交付分开。仅有文字或伴奏时说清能听到谁，不能虚构个人表现。
 
 ## 选择交付形式
 
-默认运行 [深度版工作流](references/portrait.md)。先用全段听记提出一个能被推翻的音乐判断，再让读者用原始片段验证。对照两句变体、相似韵脚、同一音高的不同音色，或比较长音的进入和离开。优先解释旋律、时间、音色和表演如何共同造成听感。用章节补齐开头、中段、结尾。随证据决定页数，缺乏依据的栏目留空。
+用户明确需要**演唱数据报告、量化分析、演唱数据复盘**或 quantitative performance study 时，先读[数据报告流程](references/study.md)，显式选择 `--layout study`。一份原片对应一份报告。多个歌手分别建目录、分别听、分别出稿。需要成片与报告时，第一轮在原片上完成听记、测量、来源复核和成片，第二轮沿用原片和已核准的证据，独立检验报告要回答的问题。可同时准备两位歌手的材料，不跨歌手拼接证据。数据页需附量纲、分母、出处、反例、回听和限制。材料不足时具体说明缺口，交付有依据的部分。
+
+只要声音画像或深度赏析时运行[深度版工作流](references/portrait.md)。先用全段听记提出一个能被推翻的音乐判断，再让读者用原始片段验证。对照两句变体、相似韵脚、同一音高的不同音色，或比较长音的进入和离开。优先解释旋律、时间、音色和表演如何共同造成听感。用章节补齐开头、中段、结尾。随证据决定页数，缺乏依据的栏目留空。
 
 把本次的声音特质与技巧指标分开。前者由可回听的观察和反例支持，后者以可查的标尺、区间和单位呈现。音频与视频都可以生成交互 HTML。需要静态版时，使用深度版的打印入口另存 PDF，检查页数、图形和分页。只需要简短复盘或换序听辨时使用 `--layout compact`。
 
@@ -26,4 +28,4 @@ description: "Build a deep interactive singing analysis with a sonic portrait, t
 
 ## English use
 
-Interpret an entire take or identify its limits. Check pitch path, timing and diction, recorded dynamics, colour and texture, and phrase shaping selectively. Attach every claim to a playable moment, distinguish technical evidence from the listener's experience and invite disagreement. Compare a repeated motif in context. Give the singer one choice to keep or test. The default deep portrait and optional compact listening sheet have Chinese controls. See [the portrait workflow](references/portrait.md) for supported evidence, radar and print choices. Localize the UI and editorial text when another language is requested. Keep the musical clock and evidence unchanged.
+Interpret an entire take or identify its limits. Check pitch path, timing and diction, recorded dynamics, colour and texture, and phrase shaping selectively. Attach every claim to a playable moment, distinguish technical evidence from the listener's experience and invite disagreement. Compare a repeated motif in context. Give the singer one choice to keep or test. For quantitative reports, read [the study workflow](references/study.md) and request `--layout study` explicitly. The default deep portrait and optional compact listening sheet have Chinese controls. See [the portrait workflow](references/portrait.md) for supported evidence, radar and print choices. Localize the UI and editorial text when another language is requested. Keep the musical clock and evidence unchanged.

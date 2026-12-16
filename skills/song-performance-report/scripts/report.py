@@ -4,6 +4,7 @@ import argparse, csv, json, math, base64, hashlib, subprocess as sp
 from itertools import groupby
 from harmonics import N, SR, np, estimate
 from deep import enrich, finite
+from study import validate_review, assemble
 
 ROOT=Path(__file__).resolve().parent.parent
 DIMS=['音高与走向','时间与咬字','强弱组织','音色与质感','乐句与技巧']
@@ -89,7 +90,7 @@ def cache(d,name):
     p=d/name
     check(not p.is_symlink() and p.is_file() and p.resolve().parent==d.resolve(),'Invalid analysis file: '+name)
     return p
-def result(d,c):
+def result(d,c,study=False):
     a=read(cache(d,'analysis.json'))
     check(a['media']==('media.mp4' if a['video'] else 'media.m4a'),'Unexpected media path.')
     cache(d,a['media'])
@@ -133,7 +134,9 @@ def result(d,c):
         check(path.is_relative_to(d.resolve()),'Keep reviewed contours in the working directory.')
         seen=set()
         with path.open(encoding='utf-8-sig') as h:
-            for z in csv.DictReader(h):
+            reader=csv.DictReader(h)
+            check(reader.fieldnames==['source_s','f0_hz'],'Use a reviewed two-column contour, never raw film measurements.')
+            for z in reader:
                 t=float(z['source_s']);key=round(t*200)
                 check(abs(t*200-key)<1e-4 and 0<=t<dur and key not in seen,'Use 5 ms source-time trace with unique timestamps.')
                 seen.add(key)
@@ -142,7 +145,10 @@ def result(d,c):
                     pitch[key]=round(69+12*math.log2(hz/440),3)
     levels=np.array([float(z['mix_dbfs']) for z in rows])
     check(len(levels)==a['frames'] and np.isfinite(levels).all(),'Invalid trace.')
+    if study:validate_review(c,a,d,pitch,region)
     enrich(c,a,pitch,rows,levels,region)
+    if study:assemble(c,a,pitch,levels)
+    elif c.get('study'):c.pop('study')
     # Bucket edges are spaced uniformly in *seconds*, exactly as in the player.
     edges=np.rint(np.linspace(0,dur*100,min(1080,len(rows))+1)).astype(int)
     edges[-1]=len(rows)
@@ -174,11 +180,14 @@ def result(d,c):
 def build(args):
     d=args.folder;c=read(args.review)
     check(not args.html.exists(),'Choose an unused output filename.')
-    c,a=result(d,c)
+    c,a=result(d,c,args.layout=='study')
+    if args.layout=='study':
+        from window_check import crosscheck
+        crosscheck(c, args.check_source, a)
     if args.layout=='compact':
         template=(ROOT/'assets/listen.html').read_text(encoding='utf8')
     else:
-        assets=ROOT/'assets/portrait'
+        assets=ROOT/'assets'/('study' if args.layout=='study' else 'portrait')
         template=(assets/'index.html').read_text(encoding='utf8')
         for key,filename in [('__STYLE__','style.css'),('__SCRIPT__','app.js')]:
             check(template.count(key)==1,'Missing '+key)
@@ -201,7 +210,8 @@ def main():
     p.add_argument('--role',choices=['self','reference'],default='self');p.add_argument('--audio-only',action='store_true')
     b=sub.add_parser('build')
     b.add_argument('folder',type=Path);b.add_argument('review',type=Path);b.add_argument('html',type=Path)
-    b.add_argument('--layout',choices=['deep','compact'],default='deep',help='Interactive portrait (default) or listening sheet')
+    b.add_argument('--check-source',type=Path,help='Original file for optional study window sensitivity checks')
+    b.add_argument('--layout',choices=['deep','compact','study'],default='deep',help='Interactive portrait (default), listening sheet, or evidence study')
     x=cli.parse_args()
     try: scan(x) if x.cmd=='scan' else build(x)
     except (ValueError,KeyError,OSError,TypeError,IndexError,AttributeError,sp.CalledProcessError) as err:cli.error(str(err))

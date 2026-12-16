@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Measure a pre-listened phrase or whole performance. A pitch candidate can belong to any source."""
 import argparse
+import hashlib
 import csv
 import json
 from pathlib import Path
@@ -16,6 +17,14 @@ SR, N, FFT = 32000, 2048, 8192
 HOP = SR // 200
 WIN = np.hanning(N)
 HARM = np.arange(1, 9)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as src:
+        for chunk in iter(lambda: src.read(1024*1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def decode(path, start, end):
@@ -137,6 +146,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     with (args.out / 'frames.csv').open('w', newline='', encoding='utf-8') as f:
         csv.writer(f).writerows([fields, *rows])
+    info.update(source_sha256=digest(args.input), frames_sha256=digest(args.out / "frames.csv"))
     (args.out / 'summary.json').write_text(json.dumps(info, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{len(kept)}/{len(rows)} accepted frames in {args.out}')
 

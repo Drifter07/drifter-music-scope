@@ -11,6 +11,10 @@
 | [Vocal Scope](skills/vocal-scope/references/guide.zh-CN.md) | 声乐分析、教学、中英文连续解析视频、MIDI、系列封面和配文 | [1.2.1 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.2.1/vocal-scope-v1.2.1.zip) |
 | [Song Performance Report](skills/song-performance-report/SKILL.md) | 交互式深度报告、声音画像、五维实测对照、原声回听、试唱与听记、打印 PDF | [2.0.0 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/song-performance-report-v2.0.0/song-performance-report-v2.0.0.zip) |
 
+## 试验版 · 演唱数据报告
+
+这条分支新增 `--layout study`。对照两处演唱，查看分段测量、覆盖范围、换序回听及数据导出。需要视频和报告时，先复核原片，再把确认过的区间传给报告。[制作步骤与合成音练习](skills/song-performance-report/references/study.md)。请使用本分支源码，上方已发布的安装包仍为旧版。
+
 ## 同一个 E4，哪一次开始起伏？
 
 示例里，金色音块给出音名，冰蓝线显示音高路径。唱词、听感张力、录音电平、频谱与画面共用播放位置。中英文版沿用同一份标注，解说分别编写。

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data: blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DRIFTER • Performance Study</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main id="pages"></main>
+<noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+<aside id="screen" hidden><video id="media" playsinline preload="metadata" src="__MEDIA__"></video>
+<button id="close">收起画面</button></aside>
+<footer id="player"><div>
+<button id="play" aria-label="播放或暂停">播放</button><span id="status">原声</span>
+<input id="seek" type="range" min="0" step=".005" value="0" aria-label="原片位置">
+<output id="time">0.00 s</output><button id="show" hidden>画面</button>
+<button id="download">数据</button><button id="print">PDF</button>
+</div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

@@ -102,6 +102,8 @@ def enrich(c, info, pitch, rows, levels, region):
     if 'methods' in c:
         words(c,'methods')
     stride = 1 if any(i%2 for i in pitch) else 2
+    if pitch and c.get('study',{}).get('review',{}).get('step_ms') == 5:
+        stride = 1
     c['pitch_step'] = stride/200
     c['pitch_MIDI'] = [pitch.get(i) for i in range(0,math.ceil(info['duration']*200),stride)] if pitch else []
     c['mix'] = levels.tolist()
