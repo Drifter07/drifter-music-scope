@@ -90,3 +90,43 @@ def crosscheck(report, source, info):
                 cases[key] = dict(label=item['label'], focus=[a,b],ref=target,
                                   trials=[inspect(audio,a,b,target,n) for n in (48,64,80)])
     report['study']['checks'] = list(cases.values())
+
+def band_power(report, source, info):
+    """Optional mix descriptor. Ratio of time-averaged linear peak powers."""
+    for q in report['comparisons']:
+        q.pop('bands', None)
+    selected = [q for q in report['comparisons'] if q.get('harmonics8')]
+    if not selected:
+        return
+    ensure(source and digest(source)==info['id'], 'Use --check-source with the matching original.')
+    audio = np.frombuffer(sp.check_output(['ffmpeg','-nostdin','-v','error','-protocol_whitelist','file',
+                    '-i',str(Path(source).resolve()),'-map','0:a:0','-vn','-ac','1','-ar','16000',
+                    '-f','f32le','-']),dtype='<f4')
+    ensure(abs(len(audio)/16000-info['duration'])<.002, 'Unexpected source clock.')
+    step=report['pitch_step']
+    for q in selected:
+        ensure(q['mode']=='pitch' and abs(q['items'][0]['metrics']['hz']/q['items'][1]['metrics']['hz']-1)<.035,
+               'Use two reviewed sounds near the same note.')
+        ensure(abs(q['items'][0]['metrics']['ms']-q['items'][1]['metrics']['ms'])<=1,
+               'Choose equally long harmonic comparison windows.')
+        bands = []
+        for item in q['items']:
+            a,b=item['focus']
+            ensure(.25-1e-7<=b-a<=4 and a>=.03 and b<=info['duration']-.03,
+                   'Choose 250 ms to 4 s, away from the recording edges.')
+            values=[]
+            for k in grid(a,b,round(1/step)):
+                midi=report['pitch_MIDI'][k]
+                if midi is None:
+                    continue
+                hz=440*2**((midi-69)/12)
+                ensure(90<=hz<=950, 'Check harmonic separation and Nyquist limit.')
+                mid=round(k*step*16000)
+                power=abs(rfft(audio[mid-480:mid+480]*np.hanning(960),4096))**2
+                bins=np.rint(np.arange(1,9)*hz*4096/16000).astype(int)
+                values.append([np.max(power[i-2:i+3]) for i in bins])
+            p=np.mean(values,axis=0)
+            ensure(p.sum()>1e-7, 'No reliable power near these harmonics.')
+            bands.append(dict(pct=(p*100/p.sum()).round(3).tolist(),n=len(values),
+                              upper=round(float(100*p[2:].sum()/p.sum()),2)))
+        q['bands']=bands

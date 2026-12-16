@@ -182,8 +182,9 @@ def build(args):
     check(not args.html.exists(),'Choose an unused output filename.')
     c,a=result(d,c,args.layout=='study')
     if args.layout=='study':
-        from window_check import crosscheck
+        from window_check import crosscheck, band_power
         crosscheck(c, args.check_source, a)
+        band_power(c, args.check_source, a)
     if args.layout=='compact':
         template=(ROOT/'assets/listen.html').read_text(encoding='utf8')
     else:

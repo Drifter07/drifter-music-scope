@@ -53,6 +53,10 @@ def example(folder):
     r['moments']=[dict(name='同长的前缀',start=5,end=6.10,listen='把第二遍截到与第一遍同长。',reason='在多出来的时段开始之前，音高已经摆动了约 550 毫秒。'),
                   dict(name='下一音落下时',start=6.35,end=7.06,listen='只听最后一小截 A3 和紧随其后的 B3。',reason='150 毫秒的缝隙足以让你分清两个音吗？')]
     r['expression'].update(listen='第二遍接近一口气向上走完。',reason='间隔变短与音高上行同时出现，两者都可能推动这种听感。')
+    r['note_study'] = dict(notes=[[.25,.60,52],[.68,.98,55],[1,2.1,57],[2.7,3.03,55],[3.08,3.73,52],
+                                   [4.25,4.60,52],[4.68,4.98,55],[5,6.55,57],[6.7,7.03,59],[7.08,7.73,60]],
+                           basis='音名和起止来自合成参数。没有真人演唱，标注的时长包含包络收放的时间。',
+                           insight='两处长音都是 A3，后半段的起伏却不同。中心接近时，还要再看整个音的走向。')
     target=folder/'study.json'
     target.write_text(json.dumps(r,indent=2,ensure_ascii=False),encoding='utf8')
     subprocess.run([sys.executable,str(Path(__file__).with_name('report.py')),'build',str(work),

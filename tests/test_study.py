@@ -37,6 +37,41 @@ class Study(unittest.TestCase):
         self.r = read(self.dest/"study.json")
         self.proof = self.r["study"]["review"]
 
+    def test_annotation_index_and_core(self):
+        self.r['note_study'] = dict(notes=[[1,2.1,57],[5,6.55,57]],basis='Oscillators',insight='Known A3',high_midi=57)
+        a,b = self.r['comparisons'][0]['items']
+        a['core'] = [1.1,2]
+        b['core'] = [5.1,6.3]
+        output, _ = result(self.work, self.r, True)
+        self.assertEqual([r['ms'] for r in output['note_study']['notes']], [1100,1550])
+        self.assertEqual([i['metrics']['core'] for i in output['comparisons'][0]['items']], [900,1200])
+        self.assertGreater(output['sections'][0]['metrics']['high'], 100)
+
+    def test_invalid_boundaries(self):
+        self.r['note_study'] = dict(notes=[[1,2.1,57],[2,3,57]],basis='partial',insight='overlap')
+        with self.assertRaisesRegex(ValueError, 'annotated note'):
+            result(self.work, self.r, True)
+        self.setUp()
+        for item in self.r['comparisons'][0]['items']:
+            item['core'] = [0,8]
+        with self.assertRaisesRegex(ValueError, 'core inside'):
+            result(self.work, self.r, True)
+
+    def test_harmonic_bands_recomputed(self):
+        self.r['comparisons'][1]['harmonics8'] = True
+        self.r['comparisons'][0]['bands'] = [1,2]
+        doc = self.dest/'bands.json'
+        doc.write_text(json.dumps(self.r))
+        html = self.dest/'bands.html'
+        run(REPORT/'report.py','build',self.work,doc,html,'--layout','study',
+            '--check-source',self.dest/'demo.wav')
+        out = data(html)
+        self.assertNotIn('bands', out['comparisons'][0])
+        for r in out['comparisons'][1]['bands']:
+            self.assertAlmostEqual(sum(r['pct']), 100, delta=.01)
+            self.assertGreater(r['upper'], 10)
+            self.assertEqual(r['n'], 90)
+
     def test_duration_and_gap(self):
         out = data(self.dest/"study.html")
         a, b = [row["metrics"] for row in out["comparisons"][0]["items"]]
@@ -110,6 +145,7 @@ class Study(unittest.TestCase):
             self.assertGreater(b["width"], 40)
 
     def test_no_pitch_no_inference(self):
+        self.r.pop("note_study")
         self.r.pop("contour")
         self.r.pop("measured_pair")
         self.r["study"].pop("review")

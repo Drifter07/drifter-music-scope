@@ -100,3 +100,13 @@ tr,figure,.point,.duo,.entry{break-inside:avoid}
  .mobile-note{display:block!important}
 }
 .mobile-note{display:none}
+
+#jump{font-size:13px;width:55px;color:#dcf3f0;border:none;background:#0b2734;cursor:pointer}
+.browse{margin-top:24px}.browse summary{color:var(--teal);font-weight:600;cursor:pointer}
+.browse>div{max-height:375px;overflow:auto}.browse thead{position:sticky;top:0;background:var(--paper)}
+@media screen and (max-width:500px){
+ #player button{padding:6px 7px}#player>div{gap:3px}#jump{font-size:12px;width:45px}
+ #time{font-size:10px}.panel svg{font-size:16px}
+}
+@media screen and (max-width:355px){#time{display:none}}
+@media print{.browse{display:none}.panel + .panel{margin-top:4px}}

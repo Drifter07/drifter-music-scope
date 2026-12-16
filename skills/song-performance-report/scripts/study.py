@@ -75,6 +75,8 @@ def validate_review(c, info, folder, pitch, region):
     seen = set()
     for q in c['comparisons']:
         words(q,'match','alternative')
+        if 'axis_midi' in q:
+            ensure(type(q['axis_midi']) is int and 12<=q['axis_midi']<=120, 'Check the displayed reference note.')
         ensure(len(q['items'])==2, 'Each comparison needs two windows.')
         for item in q['items']:
             region(item['focus'])
@@ -89,6 +91,7 @@ def validate_review(c, info, folder, pitch, region):
             if 'next' in r:
                 ensure(finite(r['next']) and b <= r['next'] < r['end'],
                        'The next attack must be after the marked release and inside its phrase.')
+        ensure(('core' in q['items'][0])==('core' in q['items'][1]), 'Mark both cores or neither.')
         ensure(('next' in q['items'][0])==('next' in q['items'][1]), 'Mark both next attacks or neither.')
 
 
@@ -99,6 +102,7 @@ def assemble(c, info, pitch, levels):
     c['overall'] = collect([0, info['duration']])
     for s in c['sections']:
         s['metrics'] = collect([s['start'],s['end']])
+    note_analysis(c, pitch, stride, info['duration'])
     for q in c['comparisons']:
         for r in q['items']:
             stats = collect(r['focus'])
@@ -108,6 +112,11 @@ def assemble(c, info, pitch, levels):
             elif stats['valid'] < .75*stats['total']:
                 for key in ('hz','width','band'):
                     stats.pop(key,None)
+            if 'core' in r:
+                u,v = r['core']
+                ensure('next' in r and finite(u) and finite(v) and r['focus'][0]<=u<v<=r['focus'][1],
+                       'Mark a core inside the whole syllable and supply the next attack.')
+                stats['core'] = round((v-u)*1000)
             if 'next' in r:
                 stats['gap'] = round((r['next']-r['focus'][1])*1000)
                 stats['ioi'] = round((r['next']-r['focus'][0])*1000)
@@ -119,3 +128,33 @@ def assemble(c, info, pitch, levels):
                                analysis_rate=info['rate'], source_tag=info['id'][:12])
     # The portable study displays only editorial fields and derived readings.
     c['study'] = {k:c['study'][k] for k in ('edition','basis','counter','test','clock')}
+
+def note_analysis(c, pitch, stride, duration_s):
+    """Measure labelled events independently of silence, pitch scores or interpolation."""
+    spec = c.get('note_study')
+    if spec is None:
+        return
+    ensure(pitch, 'Note study needs a reviewed pitch track.')
+    words(spec,'basis','insight')
+    out = []
+    prev = 0
+    for a,b,m in spec['notes']:
+        ensure(finite(a) and finite(b) and prev<=a<b<=duration_s
+               and type(m) is int and 12<=m<=120, 'Check annotated note, order or clock.')
+        prev = b
+        keys = grid(a,b,200//stride)
+        values = np.array([pitch[k*stride] for k in keys if k*stride in pitch])
+        duration = round((b-a)*1000)
+        item = dict(start=a,end=b,label=m,ms=duration,valid=len(values),total=len(keys))
+        if len(values)>=max(5,len(keys)*.75):
+            item.update(offset=round(float((np.median(values)-m)*100),2),
+                        width=round(float(np.ptp(np.percentile(values,[5,95]))*100),2))
+        out.append(item)
+    ensure(out, 'Give note boundaries or omit note_study.')
+    spec['notes'] = out
+    if 'high_midi' in spec:
+        p = spec['high_midi']
+        ensure(type(p) is int and 12<=p<=120, 'Use an explicit MIDI category.')
+        for s in c['sections']:
+            vals = [pitch[i] for i in grid(s['start'],s['end'],200) if i in pitch]
+            s['metrics']['high'] = sum(1 for n in vals if n>=p-.5)
