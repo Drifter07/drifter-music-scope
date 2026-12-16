@@ -11,7 +11,7 @@
 
 ## What should I listen for?
 
-The [one-page profile](skills/song-performance-report/references/profile.md) pairs a printable graphic with offline playback. Hear two phrases, tap a word, follow the whole performance and try one change. Review each singer separately. Use the source on this branch. The release archives and portrait screenshot predate this layout.
+Start with the [performance essay](skills/song-performance-report/references/interpretation.md). Trace how phrasing, vocal color, words and accompaniment change a passage. Hear an alternative and weigh the evidence. Keep the playable essay and print edition together. Use the optional profile for a one-page summary. The linked releases and screenshots predate this branch.
 
 ## One clock for the performance
 
@@ -48,8 +48,8 @@ Set `VOCAL_SCOPE_PYTHON` to the absolute path of your virtual environment's Pyth
 Run these commands once from the repository root. Use a new output directory for each attempt.
 
 ```sh
-python skills/song-performance-report/scripts/profile_demo.py examples-out/listening
-# Open examples-out/listening/profile.html in a browser.
+python skills/song-performance-report/scripts/interpretation_demo.py examples-out/listening
+# Open examples-out/listening/interpretation.html in a browser.
 
 S="$PWD/skills/vocal-scope"
 mkdir -p examples-out/film
@@ -71,15 +71,15 @@ The tools extract candidates. A listener or agent reviews the source, chooses me
 # From the repository root, with SRC pointing to your own audio or video file
 R="$PWD/skills/song-performance-report"
 sh "$R/scripts/run.sh" scan "$SRC" work --kind mix --role self
-cp work/profile.draft.json work/profile.json
-# Edit work/profile.json using the report workflow below.
-sh "$R/scripts/run.sh" build work work/profile.json output/profile.html --layout profile
+cp work/interpretation.draft.json work/interpretation.json
+# Edit work/interpretation.json using the report workflow below.
+sh "$R/scripts/run.sh" build work work/interpretation.json output/interpretation.html --layout interpretation --check-source "$SRC"
 ```
 
 - [Film production and cue sheet](skills/vocal-scope/references/studio.md) · [Long performances](skills/vocal-scope/references/long-form.md) · [Series packaging](skills/vocal-scope/references/series.md)
-- [Profile guide and exports](skills/song-performance-report/references/profile.md) · [Recording and review workflow](skills/song-performance-report/references/run.md) · [Deep report fields and print](skills/song-performance-report/references/portrait.md) · [Research and limits](skills/song-performance-report/references/research.md)
+- [Optional one-page profile](skills/song-performance-report/references/profile.md) · [Recording and review workflow](skills/song-performance-report/references/run.md) · [Deep report fields and print](skills/song-performance-report/references/portrait.md) · [Research and limits](skills/song-performance-report/references/research.md)
 
-The report UI is in Chinese. Use `--layout compact` for a shorter listening sheet. The deep layout adapts to the evidence available. Unreviewed pitch candidates stay out of the singer's contour. The five-axis comparison displays measured units and ranges, without grading the singer. A mixed recording alone cannot establish vocal anatomy, resonator percentages or someone's internal emotions.
+The essay has a Chinese UI. A listener or agent authors the interpretation. Legacy layouts, research archives and one-page summaries remain available. Keep unreviewed pitch candidates out of the contour. A mix cannot establish anatomy, resonance percentages or intent.
 
 ## Privacy and license
 

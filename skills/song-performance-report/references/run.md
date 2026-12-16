@@ -1,6 +1,6 @@
 # 扫描原片和复现旧版报告
 
-新报告用[一页演唱报告](profile.md)和扫描后生成的 profile.draft.json。下面的 draft.json 用于复现旧版。所有版式共用相同的原片扫描。
+新报告用[演唱细读](interpretation.md)与扫描后生成的 interpretation.draft.json。海报可选 [profile](profile.md)。下面的 draft.json 用于复现旧版。所有版式共用相同的原片扫描。
 
 本地脚本使用 Python 3.10+、NumPy、SciPy、ffmpeg 和 ffprobe。可用 VOCAL_SCOPE_PYTHON 选择解释器。S 指向技能目录，SRC 是用户的本地音频或视频。
 
@@ -16,7 +16,7 @@ sh "$S/scripts/run.sh" build work work/review.json report.html
 - trace 的候选频率来自 32 kHz 分析副本，64 ms 居中 Hann 窗，10 ms 步长，H1 至 H8 峰值族，拒绝明显竞争与极短孤点。仅作为定位建议。mix_dbfs 为该窗所有声道采样平方均值的 10 log10，满幅归一。H3 是候选第三谐波的峰功率占前八阶匹配峰功率之和。没有真实分轨、旋律和演唱参照就不要自动赋予主唱或音准含义。
 - 可选用人工核准的旋律轨迹。将 source_s 与 f0_hz 两列写到 work 下的 CSV，source_s 是源秒，落在 5 ms 网格，缺失和不可靠处留空。10 ms 轨迹只在实际测量点展示，绘图转换时不能补空。已有视频数据的 relative_s 加上原片偏移，反复剪辑时要按每段单独映射。对每个选中的音复核多条同时移动的谐波、分轨、前后音或其他听觉依据，记录为何接受。长音不从短时极值判断走音，曲线显示 A4 = 440 Hz、等距半音。主音时长、整字时长、处于目标音高的时间必须各自定义。
 
-默认使用[深度分析版](portrait.md)。需要精简听辨页时，在 build 命令末尾增加 `--layout compact`。换序选择的说明适用于精简版，深度版固定展示原始 A、B 次序。
+本节的旧项目使用[画像版](portrait.md)。需要精简听辨页时，在 build 命令末尾增加 `--layout compact`。换序选择的说明适用于精简版，深度版固定展示原始 A、B 次序。
 
 ## 审核制品
 

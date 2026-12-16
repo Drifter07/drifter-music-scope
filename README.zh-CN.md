@@ -13,7 +13,7 @@
 
 ## 先听哪一句？
 
-打开[一页演唱报告](skills/song-performance-report/references/profile.md)，先听代表乐句，再点选唱词、比较两个尾音或练习不同的停顿。长图、单页 PDF 和离线 HTML 同源。做视频时保留原片坐标，做报告时单独复听每次演唱。请使用本分支的源码，表格中的安装包和下方的旧版截图早于这次更新。
+先听完整段，再看[演唱细读](skills/song-performance-report/references/interpretation.md)。把唱法放回歌词和乐队中，比较语气怎样改变，听一次可检验的替代处理。每场独立制作离线听读版和多页 PDF。需要一页总览时再导出海报。请使用本分支源码，安装包与下方截图早于这次更新。
 
 ## 同一个 E4，哪一次开始起伏？
 
@@ -47,10 +47,10 @@ python -m pip install -r skills/vocal-scope/requirements.txt -r skills/song-perf
 
 ### 生成合成示例
 
-从仓库根目录执行。报告在 examples-out/listening/profile.html，可以直接在浏览器打开。每次运行请换一个新输出目录。
+从仓库根目录执行。报告在 examples-out/listening/interpretation.html，可以直接在浏览器打开。每次运行请换一个新输出目录。
 
 ```sh
-python skills/song-performance-report/scripts/profile_demo.py examples-out/listening
+python skills/song-performance-report/scripts/interpretation_demo.py examples-out/listening
 S="$PWD/skills/vocal-scope"
 mkdir -p examples-out/film
 cd examples-out/film
@@ -72,15 +72,15 @@ sh "$S/scripts/run.sh" render demo.mp4 analysis/frames.csv "$S/assets/phrase.jso
 ```sh
 R="$PWD/skills/song-performance-report"
 sh "$R/scripts/run.sh" scan "$SRC" work --kind mix --role self
-cp work/profile.draft.json work/profile.json
-# 按下列指南填写 work/profile.json
-sh "$R/scripts/run.sh" build work work/profile.json output/profile.html --layout profile
+cp work/interpretation.draft.json work/interpretation.json
+# 按下列指南填写 work/interpretation.json
+sh "$R/scripts/run.sh" build work work/interpretation.json output/interpretation.html --layout interpretation --check-source "$SRC"
 ```
 
 - [视频标注与制作](skills/vocal-scope/references/studio.md) · [长歌流程](skills/vocal-scope/references/long-form.md) · [小红书系列](skills/vocal-scope/references/series.md)
-- [新版长图与交互页](skills/song-performance-report/references/profile.md) · [扫描与核对](skills/song-performance-report/references/run.md) · [报告八个模块和打印](skills/song-performance-report/references/portrait.md) · [研究依据与局限](skills/song-performance-report/references/research.md)
+- [可选单页概览](skills/song-performance-report/references/profile.md) · [扫描与核对](skills/song-performance-report/references/run.md) · [报告八个模块和打印](skills/song-performance-report/references/portrait.md) · [研究依据与局限](skills/song-performance-report/references/research.md)
 
-深度版按证据决定图表与篇幅。加 `--layout compact` 可生成精简听辨页。图上只画审核过的音高，五维图比较两段声音的实测量，不对歌手打分。听感张力与录音电平分开呈现。混音不能证明身体结构、共鸣腔比例或歌者的内心感受。
+正文由听者或智能体写作。旧画像、简版、单页概览与研究档仍可单独生成。图上只画核准的主唱轨迹。人工听感与录音电平分开。混音不能确定身体结构、共鸣腔比例或歌者的内心感受。
 
 ## 隐私与许可
 

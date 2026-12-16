@@ -60,7 +60,7 @@ def transfer(film, sheet, work, approval):
                     frames_sha256=meta['frames_sha256'],sheet_sha256=record['sheet_sha256'])
     with proof.open('x', encoding='utf8') as f:
         json.dump(evidence,f,ensure_ascii=False,indent=2)
-    print(len(accepted),'reviewed samples. Use reviewed.csv and reviewed.json for the profile track. See references/profile.md.')
+    print(len(accepted),'reviewed samples. Use reviewed.csv and reviewed.json for the track. See references/interpretation.md.')
 
 
 if __name__=='__main__':

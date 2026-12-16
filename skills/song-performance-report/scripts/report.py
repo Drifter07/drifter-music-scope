@@ -85,6 +85,8 @@ def scan(args):
         comparisons=[],lenses=[dict(axis=q,start=None,end=None,listen='',reason='') for q in DIMS],stage=None,expression=None,keep='',try_once='',check='',limits=''))
     from voice_profile import draft
     save(d/'profile.draft.json',draft(log['id'],duration,src.stem))
+    from interpretation import draft as essay_draft
+    save(d/'interpretation.draft.json',essay_draft(log['id'],duration,src.stem))
     print(f"{duration:.3f}s · {selected}/{len(frames)} candidate frames · {len(peaks)} review windows · {d}")
 def need(x,*names):
     for k in names:check(isinstance(x.get(k),str) and x[k].strip(),'Missing '+k)
@@ -181,7 +183,11 @@ def result(d,c,study=False):
     return c,a
 def build(args):
     if args.layout is None:
-        args.layout='profile' if 'judgment' in read(args.review) else 'deep'
+        spec=read(args.review)
+        args.layout='interpretation' if spec.get('format')=='interpretation/1' else ('profile' if 'judgment' in spec else 'deep')
+    if args.layout=='interpretation':
+        from interpretation import publish
+        return publish(args, ROOT/'assets'/'interpretation')
     if args.layout=='profile':
         from voice_profile import publish
         return publish(args, ROOT/'assets'/'profile')
@@ -219,7 +225,7 @@ def main():
     b=sub.add_parser('build')
     b.add_argument('folder',type=Path);b.add_argument('review',type=Path);b.add_argument('html',type=Path)
     b.add_argument('--check-source',type=Path,help='Original file for optional study window sensitivity checks')
-    b.add_argument('--layout',choices=['profile','deep','compact','study'],help='Auto-detect listener profile or legacy portrait. Select compact or study explicitly.')
+    b.add_argument('--layout',choices=['interpretation','profile','deep','compact','study'],help='Auto-detect authored interpretation, profile or legacy portrait. Select compact or study explicitly.')
     x=cli.parse_args()
     try: scan(x) if x.cmd=='scan' else build(x)
     except (ValueError,KeyError,OSError,TypeError,IndexError,AttributeError,sp.CalledProcessError) as err:cli.error(str(err))
