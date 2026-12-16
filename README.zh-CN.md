@@ -11,9 +11,9 @@
 | [Vocal Scope](skills/vocal-scope/references/guide.zh-CN.md) | 声乐分析、教学、中英文连续解析视频、MIDI、系列封面和配文 | [1.2.1 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.2.1/vocal-scope-v1.2.1.zip) |
 | [Song Performance Report](skills/song-performance-report/SKILL.md) | 交互式深度报告、声音画像、五维实测对照、原声回听、试唱与听记、打印 PDF | [2.0.0 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/song-performance-report-v2.0.0/song-performance-report-v2.0.0.zip) |
 
-## 试验版 · 演唱数据报告
+## 先听哪一句？
 
-这条分支新增 `--layout study`。对照两处演唱，查看分段测量、覆盖范围、换序回听及数据导出。需要视频和报告时，先复核原片，再把确认过的区间传给报告。[制作步骤与合成音练习](skills/song-performance-report/references/study.md)。请使用本分支源码，上方已发布的安装包仍为旧版。
+打开[一页演唱报告](skills/song-performance-report/references/profile.md)，先听代表乐句，再点选唱词、比较两个尾音或练习不同的停顿。长图、单页 PDF 和离线 HTML 同源。做视频时保留原片坐标，做报告时单独复听每次演唱。请使用本分支的源码，表格中的安装包和下方的旧版截图早于这次更新。
 
 ## 同一个 E4，哪一次开始起伏？
 
@@ -36,7 +36,7 @@
 使用 Python 3.10 或更高版本，准备 FFmpeg 与 ffprobe，需要 libx264 和 AAC。中文视频建议安装 Noto Sans CJK。可选的系列封面排版需要 macOS、Swift 和 AppKit。以下命令在 macOS 或 Linux 终端执行。只用一个 Skill 时，安装相应目录下的依赖即可。
 
 ```sh
-git clone https://github.com/Drifter07/drifter-music-scope.git
+git clone --branch codex/performance-study https://github.com/Drifter07/drifter-music-scope.git
 cd drifter-music-scope
 python3 -m venv .venv
 . .venv/bin/activate
@@ -47,10 +47,10 @@ python -m pip install -r skills/vocal-scope/requirements.txt -r skills/song-perf
 
 ### 生成合成示例
 
-从仓库根目录执行。报告在 examples-out/listening/report.html，可以直接在浏览器打开。每次运行请换一个新输出目录。
+从仓库根目录执行。报告在 examples-out/listening/profile.html，可以直接在浏览器打开。每次运行请换一个新输出目录。
 
 ```sh
-python skills/song-performance-report/scripts/demo.py examples-out/listening
+python skills/song-performance-report/scripts/profile_demo.py examples-out/listening
 S="$PWD/skills/vocal-scope"
 mkdir -p examples-out/film
 cd examples-out/film
@@ -72,13 +72,13 @@ sh "$S/scripts/run.sh" render demo.mp4 analysis/frames.csv "$S/assets/phrase.jso
 ```sh
 R="$PWD/skills/song-performance-report"
 sh "$R/scripts/run.sh" scan "$SRC" work --kind mix --role self
-cp work/draft.json work/review.json
-# 按下列指南填写 work/review.json
-sh "$R/scripts/run.sh" build work work/review.json output/portrait.html
+cp work/profile.draft.json work/profile.json
+# 按下列指南填写 work/profile.json
+sh "$R/scripts/run.sh" build work work/profile.json output/profile.html --layout profile
 ```
 
 - [视频标注与制作](skills/vocal-scope/references/studio.md) · [长歌流程](skills/vocal-scope/references/long-form.md) · [小红书系列](skills/vocal-scope/references/series.md)
-- [扫描与核对](skills/song-performance-report/references/run.md) · [报告八个模块和打印](skills/song-performance-report/references/portrait.md) · [研究依据与局限](skills/song-performance-report/references/research.md)
+- [新版长图与交互页](skills/song-performance-report/references/profile.md) · [扫描与核对](skills/song-performance-report/references/run.md) · [报告八个模块和打印](skills/song-performance-report/references/portrait.md) · [研究依据与局限](skills/song-performance-report/references/research.md)
 
 深度版按证据决定图表与篇幅。加 `--layout compact` 可生成精简听辨页。图上只画审核过的音高，五维图比较两段声音的实测量，不对歌手打分。听感张力与录音电平分开呈现。混音不能证明身体结构、共鸣腔比例或歌者的内心感受。
 

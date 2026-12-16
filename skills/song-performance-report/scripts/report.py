@@ -83,6 +83,8 @@ def scan(args):
     save(d/'audit.json',peaks)
     save(d/'draft.json',dict(source_id=log['id'],title=src.stem,artist='',scope='',kind=args.kind,role=args.role,headline='',summary='',sections=[],
         comparisons=[],lenses=[dict(axis=q,start=None,end=None,listen='',reason='') for q in DIMS],stage=None,expression=None,keep='',try_once='',check='',limits=''))
+    from voice_profile import draft
+    save(d/'profile.draft.json',draft(log['id'],duration,src.stem))
     print(f"{duration:.3f}s · {selected}/{len(frames)} candidate frames · {len(peaks)} review windows · {d}")
 def need(x,*names):
     for k in names:check(isinstance(x.get(k),str) and x[k].strip(),'Missing '+k)
@@ -178,6 +180,11 @@ def result(d,c,study=False):
     c['duration']=dur;c['video']=a['video']
     return c,a
 def build(args):
+    if args.layout is None:
+        args.layout='profile' if 'judgment' in read(args.review) else 'deep'
+    if args.layout=='profile':
+        from voice_profile import publish
+        return publish(args, ROOT/'assets'/'profile')
     d=args.folder;c=read(args.review)
     check(not args.html.exists(),'Choose an unused output filename.')
     c,a=result(d,c,args.layout=='study')
@@ -212,7 +219,7 @@ def main():
     b=sub.add_parser('build')
     b.add_argument('folder',type=Path);b.add_argument('review',type=Path);b.add_argument('html',type=Path)
     b.add_argument('--check-source',type=Path,help='Original file for optional study window sensitivity checks')
-    b.add_argument('--layout',choices=['deep','compact','study'],default='deep',help='Interactive portrait (default), listening sheet, or evidence study')
+    b.add_argument('--layout',choices=['profile','deep','compact','study'],help='Auto-detect listener profile or legacy portrait. Select compact or study explicitly.')
     x=cli.parse_args()
     try: scan(x) if x.cmd=='scan' else build(x)
     except (ValueError,KeyError,OSError,TypeError,IndexError,AttributeError,sp.CalledProcessError) as err:cli.error(str(err))

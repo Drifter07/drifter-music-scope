@@ -1,4 +1,6 @@
-# 从原片到可回听报告
+# 扫描原片和复现旧版报告
+
+新报告用[一页演唱报告](profile.md)和扫描后生成的 profile.draft.json。下面的 draft.json 用于复现旧版。所有版式共用相同的原片扫描。
 
 本地脚本使用 Python 3.10+、NumPy、SciPy、ffmpeg 和 ffprobe。可用 VOCAL_SCOPE_PYTHON 选择解释器。S 指向技能目录，SRC 是用户的本地音频或视频。
 

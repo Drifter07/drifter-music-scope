@@ -1,31 +1,37 @@
 ---
 name: song-performance-report
-description: "Build a deep interactive singing analysis with a sonic portrait, timed technique comparisons, expression map, optional measured radar, playback and print layout from an entire song, personal singing recording, portrait performance video or excerpt, including 3+ minutes. 用于歌曲深度分析报告、声音画像、整首歌演唱分析、个人声音特质、演唱数据报告、表现力与技巧复盘、可回听的声乐教学分析。For a continuous annotated film use vocal-scope."
+description: "Turn a private singing take, live performance, long song or excerpt into a visual report with original phrase replay, comparisons and one small singing experiment. 适用于演唱数据报告、歌手分析、音色与节奏、演唱技巧、个人声音特点、整首歌或片段分析、可回听的声乐教学。For continuous annotated film use vocal-scope."
 ---
 
-# 声音与演绎深度分析 · DRIFTER
+# DRIFTER · 演唱分析报告
 
-给歌者一个能自己验证的发现。默认以原文件为私人素材。公开作品也先本地交付。只要报告时，不制作分析视频、账号内容或题外的长期画像。需要同时做成片时，共用原片坐标、人工核准的主旋律与事件记录，两份交付分开。仅有文字或伴奏时说清能听到谁，不能虚构个人表现。
+读者关掉报告再听一遍，会多听见什么？写出这个答案，再选择能帮他听见的声音、画面和数字。默认用[一页演唱报告](references/profile.md)，显式运行 `--layout profile`。交付一张高清长图和能回听原句的离线 HTML。需要存档或打印时附单页 PDF。尊重用户指定的格式与用途。
 
-## 选择交付形式
+## 先听完整段
 
-用户明确需要**演唱数据报告、量化分析、演唱数据复盘**或 quantitative performance study 时，先读[数据报告流程](references/study.md)，显式选择 `--layout study`。一份原片对应一份报告。多个歌手分别建目录、分别听、分别出稿。需要成片与报告时，第一轮在原片上完成听记、测量、来源复核和成片，第二轮沿用原片和已核准的证据，独立检验报告要回答的问题。可同时准备两位歌手的材料，不跨歌手拼接证据。数据页需附量纲、分母、出处、反例、回听和限制。材料不足时具体说明缺口，交付有依据的部分。
+- 确认歌手或本人、曲名、演出版本、原片区间、目标声部。每一次演唱分别建目录。完整听过开头、过渡、高潮和结尾，再挑最打动人或最令人意外的一处。没有直接听到的内容说明依据，无法核实就改成听辨邀请。看不到现场时不要写动作。
+- 歌迷想知道哪一句值得再听。学唱者想知道自己能试什么。本人想保留哪一点、在哪一句遇到困难，先回应那一句。不要默认把欣赏写成纠错课。一段素材只支持当次观察。
+- 视频和报告同时委托时分两轮。第一轮做音视频分析和成片，留存原片、原片秒数、复核过的标注、未确认的区段和允许使用的镜头。第二轮每位歌手单独对着原片再听一次，自己选问题。避免复制视频解说、套用另一位歌手的数值或比较排名。没有成片也能独立做报告。
 
-只要声音画像或深度赏析时运行[深度版工作流](references/portrait.md)。先用全段听记提出一个能被推翻的音乐判断，再让读者用原始片段验证。对照两句变体、相似韵脚、同一音高的不同音色，或比较长音的进入和离开。优先解释旋律、时间、音色和表演如何共同造成听感。用章节补齐开头、中段、结尾。随证据决定页数，缺乏依据的栏目留空。
+## 首屏与整张图
 
-把本次的声音特质与技巧指标分开。前者由可回听的观察和反例支持，后者以可查的标尺、区间和单位呈现。音频与视频都可以生成交互 HTML。需要静态版时，使用深度版的打印入口另存 PDF，检查页数、图形和分页。只需要简短复盘或换序听辨时使用 `--layout compact`。
+1. 标题写作品和版本。取一帧能看清演唱的现场，无法使用镜头时用简洁图形。首屏给一句听感判断、一句具体依据和一个可回听的位置。例子要落到一个字、一次停顿或一段旋律。换个人名仍然完全成立的评语需要重写。
+2. 讲清这次演唱的几个特点。先描述能听见的动作，再说听起来有什么效果。写“这一句把最后一个字放轻了，下一句听起来更近”，少用没有例子的术语。不同听法并存时留给读者自己判断。
+3. 只留有用的数字。一个音唱了多久、一个字从开口到收尾用了多久、下个字之前停了多久要分开。标音名时让读者能点对应的原句。用一张全程图指出变化发生在哪里。没有可靠旋律时只留录音起伏和听辨，不补线或假设总分。
+4. 选一到两组最有价值的对照。优先选同一个字、相同旋律、相邻的两种表达或同一长音的前后。每组各有具体问题、怎么听、图上能看见的差异和听感解释。确实没有可比处就省略。
+5. 结尾给一次能马上尝试的选择。找个舒服的调，只改变停顿、收尾或一个字的长度，告诉读者听哪一点。只想欣赏时改成闭眼再听的实验。
 
-## 先听一首歌，再选最有用的比较
+## 让深度留给想继续听的人
 
-1. 弄清是哪次演唱、哪一条声部、想了解自己还是参考歌手。先听完，标出结构、第一次注意到的变化和没有预料到的处理。自己回放听到的、来源说明、前人听记、可见动作、计算结果分开。没有音频感知能力时明说，基于可复核证据提出听辨问题，不假装听过。
-2. 按[工作流](references/run.md)从头到尾扫描。源文件和音乐范围分别交代，前奏、间奏、片尾和无把握的窗口各自处理。若文件是节选，报告只覆盖节选。歌长三分钟以上时同一条时钟覆盖全首，不能在第一段副歌就结束。核对开头、中间、结尾和每次段落变化。
-3. 从五条线索寻找证据，细则见[依据与边界](references/research.md)。音高与走向、时间与咬字、强弱组织、音色与质感、乐句与技巧能分开验证不同问题。逐项考虑，有证据和具体用处才显示。无旋律或节拍参照时不打偏差分。混音中高置信也可能跟到乐器。不从电平推用力，不从噪声推生理，不从音色判声区比例或修音。
-4. 主动找**最值得留住的选择**，再找可能推翻解释的例外。比同字前后、两段副歌、同高不同元音、同句两遍、句尾和下一次进入。没有重复句就比相邻铺垫和落点，或在一个长音内比较进入和结束。不能为了凑一对牺牲可比性。用前后乐句说明意义。
-5. 把表现力写成处理与音乐目标的关系。把情绪描述为有位置的听感和另一种可能。感染力邀请本人指出还想再听的时刻。视频额外核对唱词和连续口型、动作、话筒、切镜，允许静音看动作或闭眼复听。只有音频就不推断表情。
-6. 画图前完成一句话“听者在这里要判断……”。每张图至少帮人定位、对照或作出选择，有更简洁有效的方式就用一句话和原声。数字需要对象、单位、窗口、参照和局限。拒绝无校准雷达、总分与情绪百分比。没有可信音高时保留原声入口，不补假线。
-7. 写一条有证据的保留项，必要时给一个只改一个变量的实验，明确怎样判断差别，允许不改。用 anchor 给出原句入口。用「记一下」允许对方圈出不同的答案。适合试唱时指定 practice 让原声和自己的声音轮流出现。把听辨、喜好、能否复现和换歌迁移分开。只想认识自己的用户不布置作业。多次录音按任务、同一音区、麦距和伴奏核对可比性。一次演唱只能形成当次观察，长期特质要取得许可、跨次复现、保留反例并征求本人认同。
-8. 用本地生成器交付一份能直接打开的 HTML。先复看标记处，再连听整句。切换听法检查是否同步，手机窄屏、长歌尾段和数据空缺都要测。回信直接给报告和最值得重听的位置，告知未经验证的部分。不要将录音、可还原声音的网页、声纹或用户身份写回本技能。长期归档、训练和发布分别授权。
+- 最先放能复听的原句，下一层可以点字、换序、放慢速度、逐段和逐音查看。专业细节放到数据来源区。让正文里的每项发现都有可以回到的声音。
+- 蓝线是已核准的旋律，青色是录音强弱。说明哪些来自混音、哪些来自人工标记，缺口保留。对一个数字写清对象、单位和比较范围。找一个可能的反例或干扰因素，在会改变解读时说清。伴奏、话筒距离和切镜都会改变印象。无参考乐谱时不报音准得分，不根据音色推算身体机能、声区百分比或情绪分值。详见[证据边界](references/research.md)。
+- 在电脑和手机宽度复查成品，断网测试播放和导出。核对首尾、字头、下一字位置、曲线与听感。逐字检查图片，移除过密文字、重叠图例、无意义小数和悬空栏目。先给读者看图，再告诉他值得按哪一个播放键。
+- HTML 内嵌声音，和原文件同等私密。未经明确授权，不外发、不留作未来样本，不提交到公开代码库。静态版的截图或人名也需另行检查授权。
 
-## English use
+## 其他格式
 
-Interpret an entire take or identify its limits. Check pitch path, timing and diction, recorded dynamics, colour and texture, and phrase shaping selectively. Attach every claim to a playable moment, distinguish technical evidence from the listener's experience and invite disagreement. Compare a repeated motif in context. Give the singer one choice to keep or test. For quantitative reports, read [the study workflow](references/study.md) and request `--layout study` explicitly. The default deep portrait and optional compact listening sheet have Chinese controls. See [the portrait workflow](references/portrait.md) for supported evidence, radar and print choices. Localize the UI and editorial text when another language is requested. Keep the musical clock and evidence unchanged.
+仅当需要专门的数据核验、窗口复算或旧项目复现时，参照[研究版](references/study.md)选择 `--layout study`。旧式[声音画像](references/portrait.md)和精简听辨页可通过 `--layout deep` 与 `--layout compact` 保留。普通演唱分析与演唱数据报告先走上面的新流程。若命令输出指向旧草稿，检查所用仓库分支与路径。
+
+## Other languages
+
+Listen to the whole supplied take. Choose one finding the listener can hear immediately, set it in the arc of the song, then offer a playable contrast and one small experiment. Use the [profile workflow](references/profile.md). The bundled UI is in Chinese. For another language, localize UI labels and editorial copy, keep the times and measurements intact and inspect the resulting layout.
