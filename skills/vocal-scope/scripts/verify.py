@@ -53,6 +53,23 @@ def match(x, y, radius, limit):
             'lag_ms': 1000 * lag / SR, 'peak': round(score, 5)}
 
 
+def packet_signature(path):
+    """Compare an already cut master and a picture-only revision, including priming."""
+    if not path.is_file():
+        raise ValueError('Missing reference master')
+    data = json.loads(run('ffprobe', '-v', 'error', '-protocol_whitelist', 'file,pipe',
+                          '-select_streams', 'a:0', '-show_packets', '-show_streams',
+                          '-show_data_hash', 'sha256', '-show_entries',
+                          'stream=codec_name,sample_rate,channels,time_base,extradata_hash:'
+                          'packet=pts,dts,duration,size,data_hash',
+                          '-of', 'json', str(path.resolve())))
+    packets = data.get('packets', [])
+    if not packets or any(not p.get('data_hash') or 'pts' not in p for p in packets):
+        raise ValueError('Audio packet hashes or timestamps unavailable')
+    codec = {k: data["streams"][0].get(k) for k in ("codec_name", "sample_rate", "channels", "time_base", "extradata_hash")}
+    return hashlib.sha256(json.dumps([codec, packets], sort_keys=True).encode()).hexdigest()
+
+
 def verify(path, ref, args):
     meta = json.loads(run('ffprobe', '-v', 'error', '-protocol_whitelist', 'file,pipe',
                           '-select_streams', 'v:0', '-show_frames', '-show_streams',
@@ -106,6 +123,8 @@ def main():
     p.add_argument('outputs', type=Path, nargs='+')
     p.add_argument('--start', required=True, type=float)
     p.add_argument('--duration', required=True, type=float)
+    p.add_argument('--audio-copy', type=Path, metavar='MASTER',
+                   help='Require identical first audio packets and timing to an already cut master.')
     p.add_argument('--size', help='e.g. 1920x1080')
     p.add_argument('--fps', type=Fraction, default=Fraction(25))
     p.add_argument('--lag-ms', type=float, default=2.)
@@ -117,6 +136,8 @@ def main():
     try:
         if not a.source.is_file():
             raise ValueError('Missing local source file')
+        if a.audio_copy:
+            report['master_packet_signature'] = packet_signature(a.audio_copy)
         ref = decode(a.source.resolve(), a.start, a.duration)
         if len(ref) < (a.duration-.002)*SR:
             raise ValueError('The reference does not cover the requested cut')
@@ -139,6 +160,11 @@ def main():
             else:
                 seen[key] = str(path)
                 row.update(verify(path.resolve(), ref, a))
+                if a.audio_copy:
+                    row['passed'] = False
+                    row['packet_signature'] = packet_signature(path)
+                    row['tests']['audio_copy'] = row['packet_signature'] == report['master_packet_signature']
+                    row['passed'] = all(row['tests'].values())
         except (OSError, ValueError, IndexError, KeyError) as e:
             row['error'] = str(e)
         report['outputs'].append(row)

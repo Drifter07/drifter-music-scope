@@ -8,12 +8,16 @@
 
 | Skill | 用途 | 独立下载 |
 | --- | --- | --- |
-| [Vocal Scope](skills/vocal-scope/references/guide.zh-CN.md) | 声乐分析、教学、中英文连续解析视频、MIDI、系列封面和配文 | [1.2.1 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.2.1/vocal-scope-v1.2.1.zip) |
+| [Vocal Scope](skills/vocal-scope/references/guide.zh-CN.md) | 声乐分析、教学、中英文连续解析视频、MIDI、系列封面和配文 | [1.3.0 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.3.0/vocal-scope-v1.3.0.zip) |
 | [Song Performance Report](skills/song-performance-report/SKILL.md) | 交互式深度报告、声音画像、五维实测对照、原声回听、试唱与听记、打印 PDF | [2.0.0 安装包](https://github.com/Drifter07/drifter-music-scope/releases/download/song-performance-report-v2.0.0/song-performance-report-v2.0.0.zip) |
 
 ## 同一个 E4，哪一次开始起伏？
 
 示例里，金色音块给出音名，冰蓝线显示音高路径。唱词、听感张力、录音电平、频谱与画面共用播放位置。中英文版沿用同一份标注，解说分别编写。
+
+**Vocal Scope 1.3.0** 把两次收尾画在相同的音高和时间刻度上。较长的那次多了 0.6 秒，起伏从哪里开始？[在官网听这七秒](https://driftersound.com/work/music-scope/#example-endings)
+
+制作现场演唱时，先从[完整乐句里选段](skills/vocal-scope/references/highlights.md)，复核混音与可选的人声分轨，听不清主唱的地方留空。可以跟着一个字计时，让声区与共鸣听感独立变化，按镜头重新取景。交付前逐帧比对画面，单改画面还可核对音频包是否原样保留。
 
 ![连续视频的合成音练习](docs/images/film.png)
 
@@ -52,7 +56,11 @@ mkdir -p examples-out/film
 cd examples-out/film
 sh "$S/scripts/run.sh" demo demo.mp4
 sh "$S/scripts/run.sh" measure demo.mp4 --start 0 --end 7 --low 180 --high 400 --out analysis
-sh "$S/scripts/run.sh" render demo.mp4 analysis/frames.csv "$S/assets/phrase.json" film.mp4 --lang zh --shape wide
+sh "$S/scripts/run.sh" review analysis/frames.csv "$S/assets/phrase.json" --out reviewed
+sh "$S/scripts/run.sh" compare reviewed/track.csv 1.85 5.05 0.5 --source demo.mp4
+sh "$S/scripts/run.sh" render demo.mp4 reviewed/track.csv "$S/assets/phrase.json" film.mp4 --lang zh --shape wide
+sh "$S/scripts/run.sh" verify demo.mp4 film.mp4 --start 0 --duration 7 --size 1920x1080
+sh "$S/scripts/run.sh" proof demo.mp4 reviewed/track.csv "$S/assets/phrase.json" film.mp4 --lang zh --shape wide
 ```
 
 ## 分析自己的录音

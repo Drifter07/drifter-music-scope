@@ -315,7 +315,16 @@ struct Layout {
 
 func main() throws {
     let args=CommandLine.arguments
-    try require(args.count==3,"Usage: series manifest.json output-directory")
+    let usage = "Usage: series manifest.json output-directory [--shape wide|square|portrait|all]"
+    try require(args.count == 3 || (args.count == 5 && args[3] == "--shape"), usage)
+    let shapes: [Shape]
+    switch args.count == 5 ? args[4] : "all" {
+    case "wide": shapes = [.wide]
+    case "square": shapes = [.square]
+    case "portrait": shapes = [.portrait]
+    case "all": shapes = Shape.allCases
+    default: throw Invalid(usage)
+    }
     let sheet=URL(fileURLWithPath:args[1]).standardizedFileURL
     let input=try Data(contentsOf:sheet)
     let issue:Issue
@@ -363,7 +372,7 @@ func main() throws {
             movies[language+"/Vocal-Scope-"+issue.episode+"-"+language+".mp4"]=film
         }
         let cn=language=="ZH"
-        for shape in Shape.allCases {
+        for shape in shapes {
             let grid=Layout(shape:shape,issue:issue,cn:cn,c:c)
             files[language+"/cover-"+shape.rawValue+".jpg"]=try grid.draw(trace)
         }

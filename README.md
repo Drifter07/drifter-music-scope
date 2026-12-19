@@ -6,12 +6,16 @@
 
 | Skill | What you get | Standalone download |
 | --- | --- | --- |
-| [Vocal Scope](skills/vocal-scope/SKILL.md) | Bilingual annotated films, pitch and spectral tracks, MIDI, optional series artwork and captions | [v1.2.1 ZIP](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.2.1/vocal-scope-v1.2.1.zip) |
+| [Vocal Scope](skills/vocal-scope/SKILL.md) | Bilingual annotated films, pitch and spectral tracks, MIDI, optional series artwork and captions | [v1.3.0 ZIP](https://github.com/Drifter07/drifter-music-scope/releases/download/vocal-scope-v1.3.0/vocal-scope-v1.3.0.zip) |
 | [Song Performance Report](skills/song-performance-report/SKILL.md) | Offline HTML, linked A/B listening, optional five-axis measurements, personal listening notes and a printable view | [v2.0.0 ZIP](https://github.com/Drifter07/drifter-music-scope/releases/download/song-performance-report-v2.0.0/song-performance-report-v2.0.0.zip) |
 
 ## One clock for the performance
 
 The same E4 appears twice. Can you hear when the second ending starts moving? Compare the trace with the recording as the playhead passes the note. The English and Chinese editions share timing and have separate commentary.
+
+**Vocal Scope 1.3.0** puts both endings on the same pitch and time scales. One lasts 0.6 seconds longer. [Listen to the seven-second film](https://driftersound.com/work/music-scope/#example-endings) and see when the two paths diverge.
+
+For a live take, [choose a complete passage](skills/vocal-scope/references/highlights.md) and check the lead against the mix and an optional vocal stem. Leave uncertain spans blank. Time a held vowel, change register and resonance cues independently of the copy and reframe at each cut. Check decoded frames before delivery and verify unchanged audio packets after picture-only revisions.
 
 ![Synthetic Vocal Scope exercise with pitch, MIDI, level, spectrum and listening cues](docs/images/film.png)
 
@@ -52,7 +56,11 @@ mkdir -p examples-out/film
 cd examples-out/film
 sh "$S/scripts/run.sh" demo demo.mp4
 sh "$S/scripts/run.sh" measure demo.mp4 --start 0 --end 7 --low 180 --high 400 --out analysis
-sh "$S/scripts/run.sh" render demo.mp4 analysis/frames.csv "$S/assets/phrase.json" film.mp4 --lang en --shape wide
+sh "$S/scripts/run.sh" review analysis/frames.csv "$S/assets/phrase.json" --out reviewed
+sh "$S/scripts/run.sh" compare reviewed/track.csv 1.85 5.05 0.5 --source demo.mp4
+sh "$S/scripts/run.sh" render demo.mp4 reviewed/track.csv "$S/assets/phrase.json" film.mp4 --lang en --shape wide
+sh "$S/scripts/run.sh" verify demo.mp4 film.mp4 --start 0 --duration 7 --size 1920x1080
+sh "$S/scripts/run.sh" proof demo.mp4 reviewed/track.csv "$S/assets/phrase.json" film.mp4 --lang en --shape wide
 ```
 
 ## Use your own take

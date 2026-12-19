@@ -3,7 +3,7 @@
   "duration": 7,
   "mode": "compare",
   "cues": [1.8, 5.0],
-  "trace": "analysis/frames.csv",
+  "trace": "reviewed/track.csv",
   "slices": [[1.8, 2.8], [5, 6.6]],
   "notes": [[1.8, 2.8, 64], [5, 6.6, 64]],
   "zh": {

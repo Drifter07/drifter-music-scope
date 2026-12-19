@@ -34,6 +34,9 @@ FONTS={'med':(pf,md),'bold':(pf,bld),'songblack':(pf,bld),'hel':(pf,normal),
        'serif':(str(ASSETS/'cormorant-garamond-latin-400-normal.woff2'),0),
        'num':(str(ASSETS/'ibm-plex-mono-latin-400-normal.woff2'),0)}
 FONTS['mono']=FONTS['num']
+songti=Path('/System/Library/Fonts/Supplemental/Songti.ttc')
+if not os.getenv('VOCAL_SCOPE_FONT') and songti.is_file():
+    FONTS['songblack']=(str(songti),0)
 if Path('/System/Library/Fonts/HelveticaNeue.ttc').is_file():
     FONTS['hel']=('/System/Library/Fonts/HelveticaNeue.ttc',10)
 @lru_cache(None)
@@ -322,11 +325,16 @@ class GoldScore:
         self.s=square
         self.top,self.gridtop,self.ly,self.at,self.level,self.spec,self.h=(
             (746,806,1194,1264,1542,1690,1920) if square else (482,525,747,795,926,997,1080))
+        if self.c.arc:
+            self.peak=max(self.c.arc,key=lambda z:z[1])[0]
+            self.peakword=next((word for a,b,word in self.c.lyric if a<=self.peak<b),'')
+            if self.c.peak is None:self.peakword=""
+            self.arc=PchipInterpolator(*zip(*self.c.arc))
+        else:
+            # Give the pitch plot the extra space when there is no listening judgment.
+            self.ly+=self.level-self.at
+            self.at=self.level
         self.height=self.level-self.at
-        self.peak=max(self.c.arc,key=lambda z:z[1])[0]
-        self.peakword=next((word for a,b,word in self.c.lyric if a<=self.peak<b),'')
-        if self.c.peak is None:self.peakword=""
-        self.arc=PchipInterpolator(*zip(*self.c.arc))
         self.prepare_drawing()
         self.size=(1.25 if square else 1.)
         base[self.top:]=INK
@@ -334,8 +342,9 @@ class GoldScore:
             line(base,0,y,W,y,(83,67,46))
         text(base,'MIDI',X/2,(self.top+self.gridtop)/2,round(24*self.size),'num',BRASS,2,'c')
         text(base,self.c.lane,X/2,(self.ly+self.at)/2,round(24*self.size),'med',DULL,1 if en else 3,'c')
-        text(base,'Tension' if en else '情绪张力',X/2,self.at+self.height*.41,30 if square else 27,'bold',GOLD,1,'c')
-        text(base,'By ear' if en else '听感',X/2,self.at+self.height*.69,26 if en and square else 28 if square else 22,'med',DULL,1 if en else 2,'c')
+        if self.height:
+            text(base,'Tension' if en else '情绪张力',X/2,self.at+self.height*.41,30 if square else 27,'bold',GOLD,1,'c')
+            text(base,'By ear' if en else '听感',X/2,self.at+self.height*.69,26 if en and square else 28 if square else 22,'med',DULL,1 if en else 2,'c')
         for tag,unit,y,b in [('电平','dBFS',self.level,self.spec),('声谱','kHz',self.spec,self.h)]:
             if en:tag='Level' if unit=='dBFS' else 'Spec.'
             text(base,tag,42,y+(b-y)*.32,round((21 if en else 24)*self.size),'med',BRASS,0 if en else 1,'c')
@@ -352,6 +361,7 @@ class GoldScore:
     def ty(self,u):
         return self.height*(.937-.647*u)
     def prepare_drawing(self):
+        if not self.height:return
         h=self.height;n=self.px
         self.ink=np.full((h,n,3),ROW,'uint8')
         z=self.ink
@@ -411,7 +421,7 @@ class GoldScore:
         for a,b in self.c.air:
             x=xx((a+b)*.5);q=ease((min(x-X,RIGHT-x)-(45 if self.en else 19))/12)
             if q>0:text(o,'Inhale' if self.en else '吸气',x,self.top+(self.gridtop-self.top)*.41,round(23*self.size),'med',BLUE,1 if self.en else 2,'c',q)
-        o[self.at:self.level,X:RIGHT]=self.ink[:,start:start+WIDTH]
+        if self.height:o[self.at:self.level,X:RIGHT]=self.ink[:,start:start+WIDTH]
         # Current column. Data is not brighter to the left of the playhead in the audio lanes.
         l=max(X,u-34);r=min(RIGHT,u+34)
         box=o[self.gridtop:self.h,l:r]
@@ -461,6 +471,7 @@ class GoldScore:
         if self.c.length<WIDTH:
             o[self.gridtop:self.h,X+self.c.length:RIGHT]=INK
         # Curve and event cues. A single top-scoring annotated word per excerpt.
+        if not self.height:return
         py=self.at+self.ty(self.arc(t))
         dot(o,u,py,5.4,PAPER)
         xp=xx(self.peak)

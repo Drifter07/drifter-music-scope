@@ -6,7 +6,7 @@
 
 - 先按乐段记时间。对照同一句重复时的元音、起音、长度、上行或下行、伴奏和后字，找真正改变乐句走向的处理。把发现分别写在第一次出现和再次出现的时刻。不要在片尾打断音乐插入复盘。
 - 按[统一标注格式](studio.md)制作全曲 JSON。start 用原文件秒数，其他事件都从成片零秒计。歌词只在唱词段出现。相同字的再次出现用独立区间。不要让一条人声线越过间奏、换声部或伴奏盖过主唱的地方。这些区间放入 mute_pitch，省略对应的主唱音符。
-- 卡片可加 until，表示在下一张卡之前淡出文字和特写，同时隐藏声区、共鸣判断。比如 at 为 46.2、until 为 49.9，下一卡在 60.0 秒出现，中间让观众安静听歌。直到下一卡前沿用当前焦点坐标。没有可靠依据的读数留空。张力全曲同尺度，演绎最高点无法确定时省略 peak。
+- 卡片可加 until，表示在下一张卡之前淡出文字和特写，声区、共鸣独立按 tones 区间更新。比如 at 为 46.2、until 为 49.9，下一卡在 60.0 秒出现，中间让观众安静听歌。没有 camera 轨时沿用卡片焦点。没有可靠依据的读数留空。张力全曲同尺度，演绎最高点无法确定时省略 peak。
 - 滚动图层按整曲位置绘制。声谱、歌词、旋律、张力、电平和游标共用一套时间坐标。测量每 20 秒读取一块并带上边缘上下文，频谱和钢琴卷帘缓存至多 18 秒，在视窗之外切换。成片只编码一次，没有分段拼接。测量的 5 毫秒网格和 MIDI 计时都从片头连续到片尾。
 
 ## 复跑示例
@@ -15,9 +15,10 @@
 
 ```sh
 sh "$S/scripts/run.sh" measure "$SRC" --start 0 --end 192 --low 175 --high 550 --out analysis
-sh "$S/scripts/run.sh" render "$SRC" analysis/frames.csv take.json check.png --lang en --shape square --preview 191.96
-sh "$S/scripts/run.sh" render "$SRC" analysis/frames.csv take.json out.mp4 --lang zh --shape wide
-sh "$S/scripts/run.sh" midi "$SRC" analysis/frames.csv take.json check.mid
+sh "$S/scripts/run.sh" review analysis/frames.csv take.json --out reviewed
+sh "$S/scripts/run.sh" render "$SRC" reviewed/track.csv take.json check.png --lang en --shape square --preview 191.96
+sh "$S/scripts/run.sh" render "$SRC" reviewed/track.csv take.json out.mp4 --lang zh --shape wide
+sh "$S/scripts/run.sh" midi "$SRC" reviewed/track.csv take.json check.mid
 sh "$S/scripts/run.sh" verify "$SRC" out.mp4 --start 0 --duration 192 --size 1920x1080 > check.json
 ```
 
